@@ -1,0 +1,19 @@
+import { createClient } from '@supabase/supabase-js';
+
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
+const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
+const supabaseServiceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+
+// Client-side Supabase client
+export const supabase = createClient(supabaseUrl, supabaseAnonKey);
+
+// Server-side Supabase client with service role key
+export const supabaseAdmin = supabaseServiceRoleKey
+  ? createClient(supabaseUrl, supabaseServiceRoleKey)
+  : null;
+
+// Database tables
+export const TABLES = {
+  USERS: 'users',
+  POSTS: 'posts',
+} as const;
